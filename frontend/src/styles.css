@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-display: "DM Serif Text", Georgia, serif;
+  --color-mint: #dcf1bd;
+  --color-brand: #172d25;
+  --color-overlay: #101a15;
+  --color-danger: #991b1b;
+}
+
+@theme inline {
+  --color-ink: var(--ledger-ink);
+  --color-muted: var(--ledger-muted);
+  --color-line: var(--ledger-line);
+  --color-card: var(--ledger-card);
+  --color-surface: var(--ledger-surface);
+  --color-chart: var(--ledger-chart);
+  --color-alert: var(--ledger-alert);
+  --color-alert-line: var(--ledger-alert-line);
+  --color-alert-surface: var(--ledger-alert-surface);
+  --color-background: var(--ledger-card);
+  --color-foreground: var(--ledger-ink);
+  --color-popover: var(--ledger-card);
+  --color-popover-foreground: var(--ledger-ink);
+  --color-border: var(--ledger-line);
+  --color-input: var(--ledger-input);
+  --color-accent: var(--ledger-surface);
+  --color-accent-foreground: var(--ledger-ink);
+  --color-primary: var(--ledger-primary);
+  --color-primary-foreground: var(--ledger-primary-text);
+  --color-secondary: var(--ledger-surface);
+  --color-secondary-foreground: var(--ledger-ink);
+  --color-muted-foreground: var(--ledger-muted);
+  --color-destructive: var(--ledger-alert);
+  --color-ring: var(--ledger-ring);
+}
+
+:root {
+  color-scheme: light;
+  --ledger-ink: #172d25;
+  --ledger-muted: #52675d;
+  --ledger-line: #dce5dd;
+  --ledger-card: #fff;
+  --ledger-surface: #f4f6f2;
+  --ledger-chart: #709659;
+  --ledger-alert: #991b1b;
+  --ledger-alert-line: #fecaca;
+  --ledger-alert-surface: #fef2f2;
+  --ledger-input: #788c80;
+  --ledger-primary: #172d25;
+  --ledger-primary-text: #fff;
+  --ledger-ring: #527a45;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --ledger-ink: #e6efe8;
+  --ledger-muted: #a7baad;
+  --ledger-line: #37483f;
+  --ledger-card: #1c2922;
+  --ledger-surface: #142019;
+  --ledger-chart: #91ba77;
+  --ledger-alert: #fca5a5;
+  --ledger-alert-line: #754644;
+  --ledger-alert-surface: #3e2625;
+  --ledger-input: #6d8275;
+  --ledger-primary: #c9e6ab;
+  --ledger-primary-text: #172d25;
+  --ledger-ring: #91ba77;
+}
+
+@layer base {
+  html { scroll-padding-top: 4.75rem; }
+  body { @apply bg-surface text-ink font-sans; }
+  button { @apply cursor-pointer disabled:cursor-wait disabled:opacity-60; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ring; }
+}
+
+@layer components {
+  .field { @apply block w-full rounded-lg border border-line bg-card px-3 py-2.5 text-ink; }
+  .caption { @apply mb-1.5 block text-sm font-semibold; }
+  .primary { @apply rounded-lg bg-primary px-4 py-2.5 font-semibold text-primary-foreground hover:bg-primary/90; }
+  .secondary { @apply rounded-lg border border-line bg-card px-3 py-2 text-sm font-semibold hover:bg-surface; }
+}

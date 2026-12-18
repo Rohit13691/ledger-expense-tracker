@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      const ledgerTheme = localStorage.getItem('ledger-theme')
+      document.documentElement.classList.toggle(
+        'dark', ledgerTheme ? ledgerTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+      )
+    </script>
+    <meta name="theme-color" content="#f4f6f2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&amp;family=Geist:wght@400..700&amp;display=swap">
+    <title>Ledger | Expense Tracker</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
